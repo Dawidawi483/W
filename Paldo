@@ -1,0 +1,45 @@
+-- Services
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+-- GUI Setup
+local ScreenGui = Instance.new("ScreenGui", PlayerGui)
+ScreenGui.Name = "TeleportGUI"
+
+local TeleportButton = Instance.new("TextButton", ScreenGui)
+TeleportButton.Size = UDim2.new(0, 150, 0, 50)
+TeleportButton.Position = UDim2.new(0.5, -75, 0, 20) -- top center
+TeleportButton.Text = "Teleport to Base"
+TeleportButton.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+TeleportButton.TextColor3 = Color3.new(1,1,1)
+TeleportButton.TextScaled = true
+
+-- Teleport Function
+local function teleportToBase()
+    local Base = workspace:FindFirstChild(LocalPlayer.Name.."Base")
+    if Base and Base.PrimaryPart then
+        LocalPlayer.Character:SetPrimaryPartCFrame(Base.PrimaryPart.CFrame + Vector3.new(0,5,0))
+    else
+        warn("Base not found or PrimaryPart missing!")
+    end
+end
+
+TeleportButton.MouseButton1Click:Connect(teleportToBase)
+
+-- ESP Function
+local function createESP(player)
+    if player == LocalPlayer then return end
+    if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+        if not player.Character:FindFirstChild("ESP_Billboard") then
+            local Billboard = Instance.new("BillboardGui")
+            Billboard.Name = "ESP_Billboard"
+            Billboard.Size = UDim2.new(0,100,0,50)
+            Billboard.Adornee = player.Character.HumanoidRootPart
+            Billboard.AlwaysOnTop = true
+            Billboard.Parent = player.Character
+
+            local TextLabel = Instance.new("TextLabel", Billboard)
+            TextLabel.Size = UDim2.new(1,0,1,0)
+            TextLabel
